@@ -1,0 +1,32 @@
+{
+  "agent_name": "Stock Analysis Coordinator",
+  "agent_id": "69996b92059cef658bf46ced",
+  "description": "Coordinates the daily stock analysis workflow \u2014 dispatches stock list to sub-agents, aggregates their outputs into a unified morning briefing, and sends the final report via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_summary": "string",
+    "market_overview": "string",
+    "stock_analyses": "string",
+    "sentiment_summary": "string",
+    "risk_alerts": "string",
+    "opportunities": "string",
+    "portfolio_recommendations": "string",
+    "email_status": "string",
+    "stocks_analyzed": "string",
+    "report_timestamp": "string"
+  },
+  "example_response": {
+    "report_summary": "sample string",
+    "market_overview": "sample string",
+    "stock_analyses": "sample string",
+    "sentiment_summary": "sample string",
+    "risk_alerts": "sample string",
+    "opportunities": "sample string",
+    "portfolio_recommendations": "sample string",
+    "email_status": "sample string",
+    "stocks_analyzed": "sample string",
+    "report_timestamp": "sample string"
+  }
+}

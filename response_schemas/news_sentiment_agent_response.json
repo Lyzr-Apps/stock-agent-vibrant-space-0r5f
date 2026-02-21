@@ -1,0 +1,18 @@
+{
+  "agent_name": "News & Sentiment Agent",
+  "agent_id": "69996b699f3636d6dd8097fb",
+  "description": "Searches for latest financial news, earnings reports, analyst ratings, and sector developments for tracked stocks; performs sentiment analysis on findings",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "news_analysis": "string",
+    "overall_market_sentiment": "string",
+    "stocks_covered": "string"
+  },
+  "example_response": {
+    "news_analysis": "sample string",
+    "overall_market_sentiment": "sample string",
+    "stocks_covered": "sample string"
+  }
+}

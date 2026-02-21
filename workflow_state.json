@@ -1,0 +1,35 @@
+{
+  "app_name": "StockPulse Daily Stock Analysis",
+  "created_at": "2026-02-21T08:23:53Z",
+  "agent_ids": {
+    "market_data_agent": "69996b69ceed43b6522c45a2",
+    "news_sentiment_agent": "69996b699f3636d6dd8097fb",
+    "synthesis_agent": "69996b693f15947a386b5b8a",
+    "manager_agent": "69996b92059cef658bf46ced"
+  },
+  "primary_agent_id": "69996b92059cef658bf46ced",
+  "schedule_id": "69996b99399dfadeac37e3a7",
+  "schedules": [
+    {
+      "schedule_id": "69996b99399dfadeac37e3a7",
+      "agent_id": "69996b92059cef658bf46ced",
+      "agent_name": "Stock Analysis Coordinator",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "message": "Run the daily stock analysis for the watchlist: AAPL, GOOGL, MSFT, AMZN, TSLA. Analyze market data, news sentiment, and provide synthesis with recommendations. Send the morning briefing email.",
+      "is_active": true,
+      "next_run_time": "2026-02-21T07:00:00-05:00",
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  ],
+  "workflow_pattern": "manager-subagent",
+  "tools_used": ["GMAIL_SEND_EMAIL"],
+  "integrations": ["composio:gmail"],
+  "response_schemas": {
+    "market_data_agent": "response_schemas/market_data_agent_response.json",
+    "news_sentiment_agent": "response_schemas/news_sentiment_agent_response.json",
+    "synthesis_agent": "response_schemas/synthesis_recommendations_agent_response.json",
+    "manager_agent": "response_schemas/stock_analysis_coordinator_response.json"
+  }
+}

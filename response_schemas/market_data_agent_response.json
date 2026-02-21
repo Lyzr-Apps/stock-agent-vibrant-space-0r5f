@@ -1,0 +1,18 @@
+{
+  "agent_name": "Market Data Agent",
+  "agent_id": "69996b69ceed43b6522c45a2",
+  "description": "Fetches real-time stock prices, daily/weekly performance, volume data, and key technical indicators (RSI, MACD, moving averages) for each stock on the user's watchlist",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "market_data": "string",
+    "analysis_timestamp": "string",
+    "stocks_analyzed": "string"
+  },
+  "example_response": {
+    "market_data": "sample string",
+    "analysis_timestamp": "sample string",
+    "stocks_analyzed": "sample string"
+  }
+}

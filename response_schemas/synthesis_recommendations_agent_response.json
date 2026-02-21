@@ -1,0 +1,24 @@
+{
+  "agent_name": "Synthesis & Recommendations Agent",
+  "agent_id": "69996b693f15947a386b5b8a",
+  "description": "Combines market data and news sentiment into a cohesive analysis; generates market context summary, identifies key movers, flags risks/opportunities, and provides actionable portfolio recommendations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "market_overview": "string",
+    "stock_analyses": "string",
+    "risk_alerts": "string",
+    "opportunities": "string",
+    "portfolio_recommendations": "string",
+    "outlook": "string"
+  },
+  "example_response": {
+    "market_overview": "sample string",
+    "stock_analyses": "sample string",
+    "risk_alerts": "sample string",
+    "opportunities": "sample string",
+    "portfolio_recommendations": "sample string",
+    "outlook": "sample string"
+  }
+}

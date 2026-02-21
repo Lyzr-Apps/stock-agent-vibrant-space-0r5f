@@ -1,0 +1,85 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Daily Trigger / Run Now", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "Stock Analysis Coordinator", "nodeCategory": "agent"},
+      {"id": "market_data_agent", "type": "Agent", "label": "Market Data Agent", "nodeCategory": "agent"},
+      {"id": "news_sentiment_agent", "type": "Agent", "label": "News & Sentiment Agent", "nodeCategory": "agent"},
+      {"id": "synthesis_agent", "type": "Agent", "label": "Synthesis & Recommendations Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Email Report Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "market_data_agent"},
+      {"source": "manager_agent", "target": "news_sentiment_agent"},
+      {"source": "manager_agent", "target": "synthesis_agent"},
+      {"source": "market_data_agent", "target": "manager_agent"},
+      {"source": "news_sentiment_agent", "target": "manager_agent"},
+      {"source": "synthesis_agent", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "output_node"}
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "market_data_agent",
+      "agent_id": "69996b69ceed43b6522c45a2",
+      "name": "Market Data Agent",
+      "description": "Fetches real-time stock prices, daily/weekly performance, volume data, and key technical indicators (RSI, MACD, moving averages) for each stock on the user's watchlist",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "is_sub_agent": true
+    },
+    {
+      "node_id": "news_sentiment_agent",
+      "agent_id": "69996b699f3636d6dd8097fb",
+      "name": "News & Sentiment Agent",
+      "description": "Searches for latest financial news, earnings reports, analyst ratings, and sector developments for tracked stocks; performs sentiment analysis on findings",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "is_sub_agent": true
+    },
+    {
+      "node_id": "synthesis_agent",
+      "agent_id": "69996b693f15947a386b5b8a",
+      "name": "Synthesis & Recommendations Agent",
+      "description": "Combines market data and news sentiment into a cohesive analysis; generates market context summary, identifies key movers, flags risks/opportunities, and provides actionable portfolio recommendations",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "is_sub_agent": true
+    },
+    {
+      "node_id": "manager_agent",
+      "agent_id": "69996b92059cef658bf46ced",
+      "name": "Stock Analysis Coordinator",
+      "description": "Coordinates the daily stock analysis workflow — dispatches stock list to sub-agents, aggregates their outputs into a unified morning briefing, and sends the final report via Gmail",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "is_manager": true,
+      "managed_agents": ["69996b69ceed43b6522c45a2", "69996b699f3636d6dd8097fb", "69996b693f15947a386b5b8a"],
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "tool_source": "composio"
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "schedule_id": "69996b99399dfadeac37e3a7",
+    "agent_id": "69996b92059cef658bf46ced",
+    "cron_expression": "0 7 * * *",
+    "timezone": "America/New_York",
+    "message": "Run the daily stock analysis for the watchlist: AAPL, GOOGL, MSFT, AMZN, TSLA. Analyze market data, news sentiment, and provide synthesis with recommendations. Send the morning briefing email.",
+    "is_active": true,
+    "next_run_time": "2026-02-21T07:00:00-05:00"
+  }
+}
